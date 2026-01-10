@@ -1,26 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo List - Aulia Rahma S</title>
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="css\styles.css">
-
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-    <!-- Header Content -->
-    <header></header>
+<body class="bg-gray-100 p-10">
 
-    <!-- Main Content -->
-    <main></main>
+    <div class="max-w-4xl mx-auto bg-gray-800 p-8 rounded-lg shadow-lg">
+        <header class="mb-6 text-center">
+            <h1 class="text-3xl font-bold text-white">Todo List - Aulia</h1>
+        </header>
 
-    <!-- Footer Content -->
-    <footer></footer>
+        <main>
+            <section class="mb-4">
+                <form class="flex flex-col md:flex-row gap-4 items-center text-white" onsubmit="event.preventDefault(); addTodo();">
+                    <input class="border border-gray-300 rounded p-2 w-full md:w-1/2 focus:outline-none focus:ring-2 focus:ring-blue-400" 
+                           type="text" id="todo-input" placeholder="Masukan tugas...">
+                    
+                    <div class="flex w-full md:w-1/2 gap-2">
+                        <input class="border border-gray-300 rounded p-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-400" 
+                               type="date" id="todo-date">
+                        
+                        <button type="submit" 
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition">
+                            +
+                        </button>
+                    </div>
+                </form>
+            </section>
 
-    <!-- JS -->
+            <section class="flex justify-between items-center mb-6">
+            <select id="filter-select" onchange="filterTodo()" class="bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded cursor-pointer outline-none focus:ring-2 focus:ring-blue-400">
+                <option value="">Filter</option>
+                <option value="all">Semua</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Selesai</option>
+            </select>
+
+             <button onclick="removeAllTodo()" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded transition">
+                 Hapus Semua
+                     </button>
+        </section>
+
+            <section>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200 rounded-lg overflow-hidden">
+                        <thead class="bg-gray-800 text-white">
+                            <tr>
+                                <th class="py-3 px-4 text-left font-semibold">TUGAS</th>
+                                <th class="py-3 px-4 text-left font-semibold">TANGGAL</th>
+                                <th class="py-3 px-4 text-left font-semibold">STATUS</th>
+                                <th class="py-3 px-4 text-center font-semibold">AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="todo-list" class="divide-y divide-gray-200">
+                            <tr>
+                                <td colspan="4" class="text-center py-4 text-gray-500">Tidak ada tugas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="mt-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2026 Aulia's Todo List</p>
+        </footer>
+    </div>
+
     <script src="js/script.js"></script>
-    
 </body>
 </html>
